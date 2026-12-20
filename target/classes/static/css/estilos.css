@@ -1,0 +1,10 @@
+body { background-color: #f6f3ef; }
+.bg-primario { background-color: #8c2f1b; }
+.tarjeta-resumen { border: none; border-left: 4px solid #8c2f1b; box-shadow: 0 1px 6px rgba(0, 0, 0, .08); }
+.tarjeta-resumen:hover { box-shadow: 0 3px 12px rgba(0, 0, 0, .15); }
+.table th { white-space: nowrap; }
+.btn-primary { background-color: #8c2f1b; border-color: #8c2f1b; }
+.btn-primary:hover { background-color: #6f2515; border-color: #6f2515; }
+.btn-outline-primary { color: #8c2f1b; border-color: #8c2f1b; }
+.btn-outline-primary:hover { background-color: #8c2f1b; border-color: #8c2f1b; }
+a { color: #8c2f1b; }

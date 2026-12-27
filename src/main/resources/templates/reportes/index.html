@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: encabezado('Reportes PDF')}"></head>
+<body>
+<nav th:replace="~{fragmentos :: menu}"></nav>
+
+<main class="container">
+    <h1 class="h3 mb-1">Reportes PDF</h1>
+    <p class="text-muted mb-4">Los reportes se generan con los datos actuales y se abren en una pestaña nueva.</p>
+
+    <div class="row g-3 mb-4">
+        <div class="col-md-4">
+            <div class="card tarjeta-resumen h-100">
+                <div class="card-body">
+                    <h2 class="h6">Clientes</h2>
+                    <p class="text-muted small">Listado de clientes con su número de compras.</p>
+                    <a th:href="@{/reportes/clientes}" target="_blank" class="btn btn-outline-primary btn-sm">Generar PDF</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card tarjeta-resumen h-100">
+                <div class="card-body">
+                    <h2 class="h6">Proveedores</h2>
+                    <p class="text-muted small">Proveedores y cantidad de productos que abastecen.</p>
+                    <a th:href="@{/reportes/proveedores}" target="_blank" class="btn btn-outline-primary btn-sm">Generar PDF</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card tarjeta-resumen h-100">
+                <div class="card-body">
+                    <h2 class="h6">Inventario</h2>
+                    <p class="text-muted small">Productos con su proveedor, stock y valor del inventario.</p>
+                    <a th:href="@{/reportes/inventario}" target="_blank" class="btn btn-outline-primary btn-sm">Generar PDF</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-white p-4 rounded shadow-sm mb-4">
+        <h2 class="h5">Ventas por rango de fechas</h2>
+        <p class="text-muted small">Deje las fechas vacías para incluir todas las ventas.</p>
+        <form th:action="@{/reportes/ventas}" method="get" target="_blank" class="row g-2 align-items-end">
+            <div class="col-md-3">
+                <label class="form-label" for="desde">Desde</label>
+                <input type="date" class="form-control" id="desde" name="desde">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label" for="hasta">Hasta</label>
+                <input type="date" class="form-control" id="hasta" name="hasta">
+            </div>
+            <div class="col-md-3">
+                <button type="submit" class="btn btn-outline-primary">Generar PDF</button>
+            </div>
+        </form>
+    </div>
+
+    <p class="text-muted small">El comprobante de cada venta se genera desde el botón <strong>PDF</strong> del listado de ventas
+        o desde el detalle de la venta.</p>
+</main>
+
+<footer th:replace="~{fragmentos :: pie}"></footer>
+</body>
+</html>

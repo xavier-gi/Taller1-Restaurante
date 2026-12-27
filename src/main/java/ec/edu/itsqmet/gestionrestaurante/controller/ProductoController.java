@@ -1,7 +1,10 @@
 package ec.edu.itsqmet.gestionrestaurante.controller;
 
 import ec.edu.itsqmet.gestionrestaurante.model.Producto;
+import ec.edu.itsqmet.gestionrestaurante.model.Proveedor;
 import ec.edu.itsqmet.gestionrestaurante.service.ProductoService;
+import ec.edu.itsqmet.gestionrestaurante.service.ProveedorService;
+import ec.edu.itsqmet.gestionrestaurante.service.ReglaNegocioException;
 import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -16,18 +19,26 @@ import java.util.List;
 public class ProductoController {
 
     private final ProductoService servicio;
+    private final ProveedorService proveedorService;
 
-    public ProductoController(ProductoService servicio) {
+    public ProductoController(ProductoService servicio, ProveedorService proveedorService) {
         this.servicio = servicio;
+        this.proveedorService = proveedorService;
     }
 
-    // Opciones del campo select, disponibles en todas las vistas de este controlador
+
+    @ModelAttribute("proveedores")
+    public List<Proveedor> proveedores() {
+        return proveedorService.listar(null);
+    }
+
+
     @ModelAttribute("categorias")
     public List<String> categorias() {
         return List.of("Entrada", "Plato fuerte", "Bebida", "Postre", "Otros");
     }
 
-    // READ: GET /productos?q=texto
+
     @GetMapping
     public String listar(@RequestParam(required = false) String q, Model model) {
         model.addAttribute("productos", servicio.listar(q));
@@ -35,14 +46,14 @@ public class ProductoController {
         return "productos/lista";
     }
 
-    // CREATE (paso 1)
+
     @GetMapping("/nuevo")
     public String nuevo(Model model) {
         model.addAttribute("producto", new Producto());
         return "productos/formulario";
     }
 
-    // UPDATE (paso 1)
+
     @GetMapping("/editar/{id}")
     public String editar(@PathVariable Long id, Model model, RedirectAttributes flash) {
         return servicio.buscarPorId(id)
@@ -56,7 +67,7 @@ public class ProductoController {
                 });
     }
 
-    // CREATE y UPDATE (paso 2)
+
     @PostMapping("/guardar")
     public String guardar(@Valid @ModelAttribute("producto") Producto producto,
                           BindingResult resultado,
@@ -74,11 +85,15 @@ public class ProductoController {
         return "redirect:/productos";
     }
 
-    // DELETE
+
     @PostMapping("/eliminar/{id}")
     public String eliminar(@PathVariable Long id, RedirectAttributes flash) {
-        servicio.eliminar(id);
-        flash.addFlashAttribute("mensaje", "Producto eliminado correctamente");
+        try {
+            servicio.eliminar(id);
+            flash.addFlashAttribute("mensaje", "Producto eliminado correctamente");
+        } catch (ReglaNegocioException e) {
+            flash.addFlashAttribute("error", e.getMessage());
+        }
         return "redirect:/productos";
     }
 }

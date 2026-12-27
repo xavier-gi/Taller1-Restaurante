@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: encabezado('Ventas')}"></head>
+<body>
+<nav th:replace="~{fragmentos :: menu}"></nav>
+
+<main class="container" style="max-width: 860px;">
+    <h1 class="h3 mb-1" th:text="${venta.id == null} ? 'Nueva venta' : 'Editar cabecera de la venta'">Nueva venta</h1>
+    <p class="text-muted mb-3">Paso 1: datos de la venta. Los productos se agregan en el paso 2.</p>
+
+    <form th:action="@{/ventas/guardar}" th:object="${venta}" method="post" novalidate
+          class="row g-3 bg-white p-4 rounded shadow-sm">
+
+        <input type="hidden" th:field="*{id}">
+
+        <div class="col-md-6">
+            <label class="form-label" for="numeroFactura">Número de factura</label>
+            <input type="text" class="form-control" th:field="*{numeroFactura}" maxlength="17"
+                   placeholder="001-001-000000001" th:errorclass="is-invalid">
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('numeroFactura')}" th:errors="*{numeroFactura}"></div>
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label" for="fecha">Fecha</label>
+            <input type="date" class="form-control" th:field="*{fecha}" th:errorclass="is-invalid">
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('fecha')}" th:errors="*{fecha}"></div>
+        </div>
+
+
+        <div class="col-md-6">
+            <label class="form-label" for="cliente">Cliente</label>
+            <select class="form-select" th:field="*{cliente}" th:errorclass="is-invalid">
+                <option value="">-- Seleccione --</option>
+                <option th:each="c : ${clientes}" th:value="${c.id}"
+                        th:text="${c.apellidos} + ' ' + ${c.nombres} + ' (' + ${c.cedula} + ')'"></option>
+            </select>
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('cliente')}" th:errors="*{cliente}"></div>
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label" for="metodoPago">Método de pago</label>
+            <select class="form-select" th:field="*{metodoPago}" th:errorclass="is-invalid">
+                <option value="">-- Seleccione --</option>
+                <option th:each="m : ${metodosPago}" th:value="${m}" th:text="${m}"></option>
+            </select>
+            <div class="invalid-feedback" th:if="${#fields.hasErrors('metodoPago')}" th:errors="*{metodoPago}"></div>
+        </div>
+
+        <div class="col-12 d-flex gap-2 mt-2">
+            <button type="submit" class="btn btn-primary">Guardar y continuar</button>
+            <a th:href="@{/ventas}" class="btn btn-outline-secondary">Cancelar</a>
+        </div>
+    </form>
+</main>
+
+<footer th:replace="~{fragmentos :: pie}"></footer>
+</body>
+</html>

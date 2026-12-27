@@ -2,6 +2,7 @@ package ec.edu.itsqmet.gestionrestaurante.controller;
 
 import ec.edu.itsqmet.gestionrestaurante.model.Cliente;
 import ec.edu.itsqmet.gestionrestaurante.service.ClienteService;
+import ec.edu.itsqmet.gestionrestaurante.service.ReglaNegocioException;
 import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -25,6 +26,20 @@ public class ClienteController {
         model.addAttribute("clientes", servicio.listar(q));
         model.addAttribute("q", q);
         return "clientes/lista";
+    }
+
+
+    @GetMapping("/{id:\\d+}")
+    public String detalle(@PathVariable Long id, Model model, RedirectAttributes flash) {
+        return servicio.buscarPorId(id)
+                .map(cliente -> {
+                    model.addAttribute("cliente", cliente);
+                    return "clientes/detalle";
+                })
+                .orElseGet(() -> {
+                    flash.addFlashAttribute("error", "Cliente no encontrado");
+                    return "redirect:/clientes";
+                });
     }
 
 
@@ -69,8 +84,12 @@ public class ClienteController {
 
     @PostMapping("/eliminar/{id}")
     public String eliminar(@PathVariable Long id, RedirectAttributes flash) {
-        servicio.eliminar(id);
-        flash.addFlashAttribute("mensaje", "Cliente eliminado correctamente");
+        try {
+            servicio.eliminar(id);
+            flash.addFlashAttribute("mensaje", "Cliente eliminado correctamente");
+        } catch (ReglaNegocioException e) {
+            flash.addFlashAttribute("error", e.getMessage());
+        }
         return "redirect:/clientes";
     }
 }

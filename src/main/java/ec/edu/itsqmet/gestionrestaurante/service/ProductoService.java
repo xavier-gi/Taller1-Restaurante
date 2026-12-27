@@ -1,6 +1,7 @@
 package ec.edu.itsqmet.gestionrestaurante.service;
 
 import ec.edu.itsqmet.gestionrestaurante.model.Producto;
+import ec.edu.itsqmet.gestionrestaurante.repository.DetalleVentaRepository;
 import ec.edu.itsqmet.gestionrestaurante.repository.ProductoRepository;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
@@ -12,9 +13,11 @@ import java.util.Optional;
 public class ProductoService {
 
     private final ProductoRepository repositorio;
+    private final DetalleVentaRepository detalleRepositorio;
 
-    public ProductoService(ProductoRepository repositorio) {
+    public ProductoService(ProductoRepository repositorio, DetalleVentaRepository detalleRepositorio) {
         this.repositorio = repositorio;
+        this.detalleRepositorio = detalleRepositorio;
     }
 
 
@@ -23,6 +26,11 @@ public class ProductoService {
             return repositorio.findAll(Sort.by("nombre"));
         }
         return repositorio.findByCodigoContainingIgnoreCaseOrNombreContainingIgnoreCase(filtro, filtro);
+    }
+
+
+    public List<Producto> listarActivos() {
+        return repositorio.findByActivoTrueOrderByNombreAsc();
     }
 
     public Optional<Producto> buscarPorId(Long id) {
@@ -36,6 +44,10 @@ public class ProductoService {
 
 
     public void eliminar(Long id) {
+        if (detalleRepositorio.existsByProductoId(id)) {
+            throw new ReglaNegocioException(
+                    "No se puede eliminar: el producto ya fue vendido. Puede desactivarlo en su lugar");
+        }
         repositorio.deleteById(id);
     }
 

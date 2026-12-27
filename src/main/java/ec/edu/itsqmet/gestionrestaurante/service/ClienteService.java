@@ -2,6 +2,7 @@ package ec.edu.itsqmet.gestionrestaurante.service;
 
 import ec.edu.itsqmet.gestionrestaurante.model.Cliente;
 import ec.edu.itsqmet.gestionrestaurante.repository.ClienteRepository;
+import ec.edu.itsqmet.gestionrestaurante.repository.VentaRepository;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
@@ -12,10 +13,12 @@ import java.util.Optional;
 public class ClienteService {
 
     private final ClienteRepository repositorio;
+    private final VentaRepository ventaRepositorio;
 
 
-    public ClienteService(ClienteRepository repositorio) {
+    public ClienteService(ClienteRepository repositorio, VentaRepository ventaRepositorio) {
         this.repositorio = repositorio;
+        this.ventaRepositorio = ventaRepositorio;
     }
 
 
@@ -39,6 +42,9 @@ public class ClienteService {
 
 
     public void eliminar(Long id) {
+        if (ventaRepositorio.existsByClienteId(id)) {
+            throw new ReglaNegocioException("No se puede eliminar: el cliente tiene ventas registradas");
+        }
         repositorio.deleteById(id);
     }
 

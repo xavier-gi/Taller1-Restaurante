@@ -12,7 +12,7 @@
 
     <div th:replace="~{fragmentos :: mensajes}"></div>
 
-    <!-- Búsqueda: envía el parámetro q por GET -->
+
     <form th:action="@{/clientes}" method="get" class="row g-2 mb-3">
         <div class="col-md-6">
             <input type="text" name="q" th:value="${q}" class="form-control"
@@ -33,18 +33,21 @@
                 <th>Apellidos</th>
                 <th>Correo</th>
                 <th>Teléfono</th>
+                <th class="text-center">Compras</th>
                 <th class="text-end">Acciones</th>
             </tr>
             </thead>
             <tbody>
-            <!-- th:each recorre la lista enviada por el controlador -->
+
             <tr th:each="c : ${clientes}">
                 <td th:text="${c.cedula}"></td>
                 <td th:text="${c.nombres}"></td>
                 <td th:text="${c.apellidos}"></td>
                 <td th:text="${c.email}"></td>
                 <td th:text="${c.telefono}"></td>
+                <td class="text-center" th:text="${c.ventas.size()}">0</td>
                 <td class="text-end text-nowrap">
+                    <a th:href="@{/clientes/{id}(id=${c.id})}" class="btn btn-sm btn-outline-secondary">Ver</a>
                     <a th:href="@{/clientes/editar/{id}(id=${c.id})}" class="btn btn-sm btn-outline-primary">Editar</a>
                     <form th:action="@{/clientes/eliminar/{id}(id=${c.id})}" method="post" class="d-inline"
                           onsubmit="return confirm('¿Está seguro de eliminar este registro?');">
@@ -53,7 +56,7 @@
                 </td>
             </tr>
             <tr th:if="${#lists.isEmpty(clientes)}">
-                <td colspan="6" class="text-center text-muted py-4">No hay registros.</td>
+                <td colspan="7" class="text-center text-muted py-4">No hay registros.</td>
             </tr>
             </tbody>
         </table>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragmentos :: encabezado('Proveedores')}"></head>
+<body>
+<nav th:replace="~{fragmentos :: menu}"></nav>
+
+<main class="container">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3 mb-0" th:text="${proveedor.razonSocial}">Proveedor</h1>
+        <div class="d-flex gap-2">
+            <a th:href="@{/proveedores/editar/{id}(id=${proveedor.id})}" class="btn btn-outline-primary">Editar</a>
+            <a th:href="@{/proveedores}" class="btn btn-outline-secondary">Volver</a>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm mb-4">
+        <div class="card-body row g-3">
+            <div class="col-md-3"><span class="text-muted small d-block">RUC</span><span th:text="${proveedor.ruc}"></span></div>
+            <div class="col-md-3"><span class="text-muted small d-block">Contacto</span><span th:text="${proveedor.contacto}"></span></div>
+            <div class="col-md-3"><span class="text-muted small d-block">Teléfono</span><span th:text="${proveedor.telefono}"></span></div>
+            <div class="col-md-3"><span class="text-muted small d-block">Correo</span><span th:text="${proveedor.email}"></span></div>
+            <div class="col-12"><span class="text-muted small d-block">Dirección</span><span th:text="${proveedor.direccion}"></span></div>
+        </div>
+    </div>
+
+
+    <h2 class="h5">Productos que abastece (<span th:text="${proveedor.productos.size()}">0</span>)</h2>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle bg-white shadow-sm">
+            <thead class="table-light">
+            <tr><th>Código</th><th>Nombre</th><th>Categoría</th><th class="text-end">Precio</th><th class="text-end">Stock</th><th>Estado</th></tr>
+            </thead>
+            <tbody>
+            <tr th:each="p : ${proveedor.productos}">
+                <td th:text="${p.codigo}"></td>
+                <td th:text="${p.nombre}"></td>
+                <td th:text="${p.categoria}"></td>
+                <td class="text-end" th:text="'$' + ${#numbers.formatDecimal(p.precio, 1, 'COMMA', 2, 'POINT')}"></td>
+                <td class="text-end" th:text="${p.stock}"></td>
+                <td>
+                    <span class="badge bg-success" th:if="${p.activo}">Activo</span>
+                    <span class="badge bg-secondary" th:unless="${p.activo}">Inactivo</span>
+                </td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(proveedor.productos)}">
+                <td colspan="6" class="text-center text-muted py-4">Este proveedor aún no tiene productos.</td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<footer th:replace="~{fragmentos :: pie}"></footer>
+</body>
+</html>

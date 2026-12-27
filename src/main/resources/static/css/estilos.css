@@ -1,3 +1,4 @@
+/* Estilos propios que complementan a Bootstrap */
 body { background-color: #f6f3ef; }
 .bg-primario { background-color: #8c2f1b; }
 .tarjeta-resumen { border: none; border-left: 4px solid #8c2f1b; box-shadow: 0 1px 6px rgba(0, 0, 0, .08); }

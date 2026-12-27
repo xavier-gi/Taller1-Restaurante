@@ -44,6 +44,12 @@ public class Producto {
 
     private boolean activo = true;
 
+
+    @NotNull(message = "Seleccione un proveedor")
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "proveedor_id", nullable = false)
+    private Proveedor proveedor;
+
     public Producto() {}
 
     public Long getId() { return id; }
@@ -62,4 +68,7 @@ public class Producto {
     public void setStock(Integer stock) { this.stock = stock; }
     public boolean isActivo() { return activo; }
     public void setActivo(boolean activo) { this.activo = activo; }
+
+    public Proveedor getProveedor() { return proveedor; }
+    public void setProveedor(Proveedor proveedor) { this.proveedor = proveedor; }
 }

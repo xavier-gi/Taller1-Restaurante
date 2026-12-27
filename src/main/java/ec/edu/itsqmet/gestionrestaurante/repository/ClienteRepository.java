@@ -8,7 +8,7 @@ import java.util.Optional;
 
 public interface ClienteRepository extends JpaRepository<Cliente, Long> {
 
-    // Consulta derivada: Spring Data genera el SQL a partir del nombre del método
+
     Optional<Cliente> findByCedula(String cedula);
 
     List<Cliente> findByCedulaContainingOrNombresContainingIgnoreCaseOrApellidosContainingIgnoreCase(

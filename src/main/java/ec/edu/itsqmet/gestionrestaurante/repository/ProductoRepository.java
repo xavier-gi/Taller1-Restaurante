@@ -12,4 +12,10 @@ public interface ProductoRepository extends JpaRepository<Producto, Long> {
 
     List<Producto> findByCodigoContainingIgnoreCaseOrNombreContainingIgnoreCase(
             String codigo, String nombre);
+
+
+    List<Producto> findByActivoTrueOrderByNombreAsc();
+
+
+    boolean existsByProveedorId(Long proveedorId);
 }

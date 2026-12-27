@@ -3,6 +3,9 @@ package ec.edu.itsqmet.gestionrestaurante.model;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Entity
 @Table(name = "clientes")
 public class Cliente {
@@ -41,6 +44,10 @@ public class Cliente {
     @Column(length = 150)
     private String direccion;
 
+
+    @OneToMany(mappedBy = "cliente")
+    private List<Venta> ventas = new ArrayList<>();
+
     public Cliente() {}
 
     public Long getId() { return id; }
@@ -57,4 +64,9 @@ public class Cliente {
     public void setTelefono(String telefono) { this.telefono = telefono; }
     public String getDireccion() { return direccion; }
     public void setDireccion(String direccion) { this.direccion = direccion; }
+
+    public List<Venta> getVentas() { return ventas; }
+    public void setVentas(List<Venta> ventas) { this.ventas = ventas; }
+
+    public String getNombreCompleto() { return nombres + " " + apellidos; }
 }
